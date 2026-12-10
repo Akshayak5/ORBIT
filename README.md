@@ -164,8 +164,8 @@ orbit/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Akshayak5/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Akshayak5/ORBIT-Employee-Management-System.git
+cd orbit
 ```
 
 ### 2. Create the MySQL database
