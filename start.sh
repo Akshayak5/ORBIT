@@ -8,7 +8,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 export DB_HOST="${DB_HOST:-127.0.0.1}"
 export DB_PORT="${DB_PORT:-3306}"
 export DB_USER="${DB_USER:-ems}"
-export DB_PASSWORD="${DB_PASSWORD:-Zxcvbnm@123}"
+export DB_PASSWORD="${DB_PASSWORD:-Orbit@123}"
 export DB_NAME="${DB_NAME:-ems}"
 
 echo "Starting EMS backend..."

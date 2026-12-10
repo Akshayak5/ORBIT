@@ -5,7 +5,7 @@ import mysql.connector
 DB_HOST = os.environ.get("DB_HOST", "127.0.0.1")
 DB_PORT = int(os.environ.get("DB_PORT", "3306"))
 DB_USER = os.environ.get("DB_USER", "ems")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "Zxcvbnm@123")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "Orbit@123")
 DB_NAME = os.environ.get("DB_NAME", "ems")
 
 
