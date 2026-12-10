@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="auth.css?v=3">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark-circle"><span class="dot"></span></div>
+      <div>
+        <div class="brand-title">ORBIT</div>
+        <div class="brand-sub">Employee Management System</div>
+      </div>
+    </div>
+
+    <p class="auth-eyebrow">Welcome</p>
+    <h1 class="auth-title">Sign in</h1>
+    <p class="auth-sub">Access your workforce dashboard.</p>
+
+    <form id="login-form" class="auth-form">
+      <label class="auth-label">Email
+        <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+      </label>
+      <label class="auth-label">Password
+        <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <form id="forgot-password-form" class="auth-form" style="display:none;">
+      <label class="auth-label">Email
+        <input type="email" id="fp-email" placeholder="you@example.com" required autocomplete="email">
+      </label>
+      <label class="auth-label">New password
+        <input type="password" id="fp-new" placeholder="Min 8 characters" required minlength="8" autocomplete="new-password">
+      </label>
+      <label class="auth-label">Confirm new password
+        <input type="password" id="fp-confirm" placeholder="Min 8 characters" required minlength="8" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Set new password</button>
+    </form>
+
+    <div id="auth-error" class="auth-error"></div>
+
+    <p class="auth-switch" id="login-switch">Don't have an account? <a href="register.html">Register</a> · <a href="#" id="show-forgot-password">Forgot password?</a></p>
+    <p class="auth-switch" id="forgot-switch" style="display:none;"><a href="#" id="show-login-from-forgot">Back to login</a></p>
+  </div>
+</div>
+
+<div id="toast-stack" aria-live="polite"></div>
+<script src="auth.js"></script>
+<script>
+  const loginForm = document.getElementById("login-form");
+  const forgotForm = document.getElementById("forgot-password-form");
+  const loginSwitch = document.getElementById("login-switch");
+  const forgotSwitch = document.getElementById("forgot-switch");
+  const authError = document.getElementById("auth-error");
+  const authTitle = document.querySelector(".auth-title");
+  const authSub = document.querySelector(".auth-sub");
+
+  const views = {
+    login: { form: loginForm, switch: loginSwitch, title: "Sign in", sub: "Access your workforce dashboard." },
+    forgot: { form: forgotForm, switch: forgotSwitch, title: "Forgot password", sub: "Set a new password with just your email." },
+  };
+
+  function showView(name) {
+    for (const v of Object.values(views)) {
+      v.form.style.display = "none";
+      v.switch.style.display = "none";
+    }
+    const view = views[name];
+    view.form.style.display = "flex";
+    view.switch.style.display = "block";
+    authError.textContent = "";
+    authTitle.textContent = view.title;
+    authSub.textContent = view.sub;
+  }
+
+  document.getElementById("show-forgot-password").addEventListener("click", (e) => {
+    e.preventDefault();
+    showView("forgot");
+  });
+  document.getElementById("show-login-from-forgot").addEventListener("click", (e) => {
+    e.preventDefault();
+    showView("login");
+  });
+
+  loginForm.addEventListener("submit", authGuard(async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    const res = await authApi("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+    saveSession(res.token, res.user);
+    window.location.href = "index.html";
+  }));
+
+  forgotForm.addEventListener("submit", authGuard(async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("fp-email").value.trim();
+    const new_password = document.getElementById("fp-new").value;
+    const confirm = document.getElementById("fp-confirm").value;
+
+    if (new_password !== confirm) {
+      throw new Error("New passwords don't match");
+    }
+
+    // No current password required here — identity is proven with the
+    // email alone, matching the app's no-mail-server demo trust model.
+    await authApi("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email, new_password }),
+    });
+
+    toast("Password updated — log in with your new password");
+    document.getElementById("login-email").value = email;
+    showView("login");
+  }));
+</script>
+</body>
+</html>

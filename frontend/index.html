@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Employee Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div>
+        <div class="brand-title">Orbit</div>
+        <div class="brand-sub">Employee Management System</div>
+      </div>
+    </div>
+    <p class="sidebar-note">Manage your team from hire to org chart — one place for records, approvals, structure, and pay.</p>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">◇</span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-tab="directory">
+        <span class="nav-icon">▤</span>
+        <span class="nav-label">Directory</span>
+      </button>
+      <button class="nav-item" data-tab="orgchart">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label">Org Chart</span>
+      </button>
+      <button class="nav-item" data-tab="hiring">
+        <span class="nav-icon">◎</span>
+        <span class="nav-label">Hiring</span>
+      </button>
+      <button class="nav-item" data-tab="payroll">
+        <span class="nav-icon">◆</span>
+        <span class="nav-label">Payroll &amp; Training</span>
+      </button>
+      <button class="nav-item" data-tab="admin">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">Audit</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="account-badge"></div>
+      <div id="conn-status" class="conn-status"><span class="conn-dot"></span>connecting…</div>
+      <details class="build-details">
+        <summary>How this is built</summary>
+        <div class="build-panel">
+          <p>26MCAA08 — Orbit is a DSA-based Employee Management System that uses data structures and algorithms to manage employees, hiring, organization charts, payroll, and training.</p>
+          <table class="build-table">
+            <tr><td>Directory records</td><td class="mono s">Linked list</td></tr>
+            <tr><td>Undo</td><td class="mono s">Stack</td></tr>
+            <tr><td>Hiring pipeline</td><td class="mono" style="color:var(--amber);background:var(--amber-dim);">Queue</td></tr>
+            <tr><td>Bonus formula</td><td class="mono s">Stack (postfix)</td></tr>
+            <tr><td>ID lookup</td><td class="mono v">BST</td></tr>
+            <tr><td>Org hierarchy</td><td class="mono" style="color:var(--amber);background:var(--amber-dim);">Graph · BFS/DFS</td></tr>
+            <tr><td>Name search / sort</td><td class="mono s">Linear &amp; binary search, merge &amp; quick sort</td></tr>
+            <tr><td>Training budget</td><td class="mono v">DP · Greedy · Backtracking</td></tr>
+          </table>
+        </div>
+      </details>
+      <p class="sidebar-copyright">© 2026 Orbit Employee Management System<br>All rights reserved.</p>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab active">
+      <div class="dash-header">
+        <div>
+          <h1 id="dash-greeting">Welcome back! 👋</h1>
+          <p>Here's what's happening in your organization.</p>
+        </div>
+        <button id="dash-logout-btn" class="dash-logout">⏻ Log out</button>
+      </div>
+
+      <p class="quick-access-label">Quick access</p>
+      <div class="quick-access-grid">
+        <div class="qa-card">
+          <div class="qa-icon">👥</div>
+          <h3>Directory</h3>
+          <p>Browse and manage employee records and profiles.</p>
+          <button class="btn" data-goto="directory">Go to Directory →</button>
+        </div>
+        <div class="qa-card">
+          <div class="qa-icon">🗂️</div>
+          <h3>Org Chart</h3>
+          <p>Explore the organizational structure and reporting lines.</p>
+          <button class="btn" data-goto="orgchart">Go to Org Chart →</button>
+        </div>
+        <div class="qa-card">
+          <div class="qa-icon">💰</div>
+          <h3>Payroll &amp; Training</h3>
+          <p>Calculate bonuses and manage training budgets.</p>
+          <button class="btn" data-goto="payroll">Go to Payroll →</button>
+        </div>
+        <div class="qa-card">
+          <div class="qa-icon">💼</div>
+          <h3>Hiring</h3>
+          <p>Manage candidates and the recruitment pipeline.</p>
+          <button class="btn" data-goto="hiring">Go to Hiring →</button>
+        </div>
+      </div>
+
+      <p class="dash-secondary-label">At a glance</p>
+      <div class="stat-cards" id="dash-stats"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Headcount by department</h2>
+          <div class="compare-bars" id="dash-departments"></div>
+        </div>
+        <div class="panel">
+          <h2>Recent activity</h2>
+          <div id="dash-activity"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY -->
+    <section id="tab-directory" class="tab">
+      <header class="tab-head">
+        <h1>Directory <span class="mono s">Linked list</span></h1>
+        <p>Every hire, search, and edit runs against a live employee record chain.</p>
+      </header>
+
+      <div class="panel" id="add-person-panel">
+        <h2>Add a person</h2>
+        <form id="add-employee-form" class="inline-form">
+          <input type="text" id="f-name" placeholder="Name" required>
+          <input type="text" id="f-dept" placeholder="Department" required>
+          <input type="number" id="f-salary" placeholder="Salary" required min="0">
+          <input type="number" id="f-manager" placeholder="Reports to (employee ID, optional)">
+          <input type="number" id="f-cost" placeholder="Training cost (₹)" min="0">
+          <input type="number" id="f-benefit" placeholder="Training benefit (1–10)" min="1" max="10">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <h2 style="margin:0;">Team</h2>
+          <button id="btn-undo" class="btn btn-sm">↩ Undo last change</button>
+        </div>
+
+        <div class="inline-form" style="margin-top:14px;">
+          <input type="text" id="ls-query" placeholder="Search by name…">
+          <input type="number" id="bs-id" placeholder="Jump to ID…" style="max-width:140px;">
+          <select id="sort-key">
+            <option value="">Sort…</option>
+            <option value="salary">By salary</option>
+            <option value="name">By name</option>
+          </select>
+          <select id="sort-algo">
+            <option value="quick">Quick sort (fast)</option>
+            <option value="merge">Merge sort (stable)</option>
+          </select>
+        </div>
+        <div id="directory-status" class="hint"></div>
+
+        <table class="data-table" id="employee-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th><th>Reports to</th><th></th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="tech-detail">
+        <summary>Technical detail — traversal &amp; chain view</summary>
+        <div class="panel" style="margin-top:10px;">
+          <p class="panel-desc">The chain below is a live head→tail traversal of the linked list backing this table. The BST panel keys on whatever field you've picked in the sort control above — <span class="mono s">Sort…</span> keys by ID, otherwise by salary or name — then walks it three ways.</p>
+          <div class="schematic" id="list-schematic"></div>
+          <button id="btn-load-tree" class="btn btn-sm" style="margin-top:10px;">Employee Lookup Index</button>
+          <div class="svg-wrap" id="tree-svg-wrap" style="margin-top:12px; display:none;"></div>
+          <div class="traversal-grid" id="traversal-grid"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ORG CHART -->
+    <section id="tab-orgchart" class="tab">
+      <header class="tab-head">
+        <h1>Org Chart <span class="mono" style="color:var(--amber);background:var(--amber-dim);">Graph</span></h1>
+        <p>Who reports to whom, drawn straight from the manager relationships in the directory.</p>
+      </header>
+
+      <div class="panel">
+        <div class="svg-wrap" id="graph-svg-wrap" style="display:none;"></div>
+        <form id="graph-form" class="inline-form" style="margin-top:14px;">
+          <input type="number" id="graph-start" placeholder="Start from employee ID" required>
+          <button type="button" id="btn-bfs" class="btn">View by Reporting Level</button>
+          <button type="button" id="btn-dfs" class="btn">Trace Chain of Command</button>
+        </form>
+        <div id="graph-result" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- HIRING -->
+    <section id="tab-hiring" class="tab">
+      <header class="tab-head">
+        <h1>Hiring <span class="mono" style="color:var(--amber);background:var(--amber-dim);">Queue</span></h1>
+        <p>Candidates wait here in the order they applied — first in, first approved.</p>
+      </header>
+
+      <div class="panel">
+        <h2>Add a candidate</h2>
+        <form id="enqueue-form" class="inline-form">
+          <input type="text" id="q-name" placeholder="Candidate name" required>
+          <input type="text" id="q-role" placeholder="Role" required>
+          <input type="number" id="q-salary" placeholder="Salary" required min="0">
+          <input type="number" id="q-manager" placeholder="Reports to (employee ID, optional)">
+          <input type="number" id="q-cost" placeholder="Training cost (₹)" min="0">
+          <input type="number" id="q-benefit" placeholder="Training benefit (1–10)" min="1" max="10">
+          <button type="submit" class="btn btn-primary">Add to queue</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <h2 style="margin:0;">Pipeline</h2>
+          <button id="btn-approve" class="btn btn-primary">Approve next hire</button>
+        </div>
+        <div class="queue-diagram" id="queue-list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- PAYROLL & TRAINING -->
+    <section id="tab-payroll" class="tab">
+      <header class="tab-head">
+        <h1>Payroll &amp; Training</h1>
+        <p>Calculate bonuses and decide who gets sent for training this quarter.</p>
+      </header>
+
+      <div class="panel">
+        <h2>Bonus calculator <span class="mono s">Stack</span></h2>
+        <p class="panel-desc">Pick someone, set a bonus percentage and/or a flat amount — the payout is computed on a stack behind the scenes, the same way a calculator evaluates postfix notation internally.</p>
+
+        <div class="inline-form">
+          <select id="bonus-employee-select"></select>
+        </div>
+
+        <form id="bonus-simple-form" class="inline-form" style="margin-top:10px;">
+          <input type="number" id="bonus-pct" placeholder="Bonus %" min="0" step="0.1">
+          <input type="number" id="bonus-flat" placeholder="Flat bonus (₹)" min="0">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+        </form>
+
+        <div id="expr-result" class="result-box"></div>
+
+        <details class="tech-detail">
+          <summary>Show calculation trace</summary>
+          <div id="expr-trace" style="margin-top:8px;"></div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h2>Employee training budgets</h2>
+        <p class="panel-desc">The training cost and expected benefit stored for every employee. These are the values the optimizer below works with.</p>
+        <table class="data-table" id="training-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Training cost</th><th>Benefit</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Training budget optimizer <span class="mono v" id="optimize-algo-badge">Algorithm</span></h2>
+        <p class="panel-desc">Pick the subset of employees to train that gets the most total benefit without going over budget — the classic 0/1 knapsack problem, solved three different ways so you can compare them on the same input.</p>
+        <form id="optimize-form" class="inline-form">
+          <input type="number" id="opt-budget" placeholder="Training budget (₹)" value="10000" required min="0">
+          <select id="opt-algorithm">
+            <option value="dp">Dynamic programming (optimal)</option>
+            <option value="greedy">Greedy (fast, approximate)</option>
+            <option value="backtracking">Backtracking (exhaustive)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Run optimizer</button>
+        </form>
+        <p class="hint">Try the same budget with each algorithm — greedy sometimes lands on a lower total benefit than DP/backtracking, even though it runs the fastest.</p>
+        <div id="optimize-summary"></div>
+        <div class="chip-row" id="optimize-chips"></div>
+        <table class="data-table" id="optimize-table" style="margin-top:16px;">
+          <thead><tr><th>ID</th><th>Name</th><th>Training cost</th><th>Benefit</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="tab-admin" class="tab">
+      <header class="tab-head">
+        <h1>Audit</h1>
+        <p>Manage accounts and review a log of who did what, and when.</p>
+      </header>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <h2 style="margin:0;">Team</h2>
+          <button id="btn-refresh-users" class="btn btn-sm">↻ Refresh</button>
+        </div>
+        <table class="data-table" id="admin-users-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-toolbar">
+          <h2 style="margin:0;">Audit Log</h2>
+          <button id="btn-refresh-audit" class="btn btn-sm">↻ Refresh</button>
+        </div>
+        <table class="data-table" id="admin-audit-table" style="margin-top:12px;">
+          <thead>
+            <tr><th>When</th><th>User</th><th>Action</th><th>Details</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast-stack" aria-live="polite"></div>
+
+<!-- Edit employee modal (admin only) -->
+<div id="edit-modal-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <h2 style="margin-top:0;">Edit employee</h2>
+    <p class="panel-desc" id="edit-modal-subtitle" style="margin-top:-6px;"></p>
+    <form id="edit-employee-form" class="inline-form" style="flex-direction:column; align-items:stretch; gap:12px;">
+      <label class="field-label">Reports to
+        <select id="e-manager">
+          <option value="">No manager</option>
+        </select>
+      </label>
+      <label class="field-label">Training cost (₹)
+        <input type="number" id="e-cost" min="0" required>
+      </label>
+      <label class="field-label">Training benefit (1–10)
+        <input type="number" id="e-benefit" min="1" max="10" required>
+      </label>
+      <div style="display:flex; gap:10px; margin-top:6px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">Save changes</button>
+        <button type="button" id="edit-modal-cancel" class="btn btn-sm" style="flex:1;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js?v=10"></script>
+</body>
+</html>

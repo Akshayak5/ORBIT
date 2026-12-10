@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create your workspace — Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="auth.css?v=3">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark-circle"><span class="dot"></span></div>
+      <div>
+        <div class="brand-title">ORBIT</div>
+        <div class="brand-sub">Employee Management System</div>
+      </div>
+    </div>
+
+    <p class="auth-eyebrow">Get started</p>
+    <h1 class="auth-title">Create account</h1>
+    <p class="auth-sub">Create an account for ORBIT.</p>
+
+    <form id="register-form" class="auth-form">
+      <label class="auth-label">Full name
+        <input type="text" id="reg-name" placeholder="Username" required autocomplete="name">
+      </label>
+      <label class="auth-label">Email
+        <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email">
+      </label>
+      <label class="auth-label">Password
+        <input type="password" id="reg-password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password">
+      </label>
+      <label class="auth-label">Confirm password
+        <input type="password" id="reg-password-confirm" placeholder="Re-enter your password" required minlength="8" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+
+    <div id="auth-error" class="auth-error"></div>
+
+    <p class="auth-note">New accounts get employee access (Directory &amp; Org Chart). Admin access is granted separately, not chosen at signup.</p>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<div id="toast-stack" aria-live="polite"></div>
+<script src="auth.js"></script>
+<script>
+  document.getElementById("register-form").addEventListener("submit", authGuard(async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const password = document.getElementById("reg-password").value;
+    const confirmPassword = document.getElementById("reg-password-confirm").value;
+
+    if (password !== confirmPassword) {
+      throw new Error("Passwords don't match");
+    }
+
+    // No "role" is sent here on purpose — the backend always creates
+    // self-registered accounts as "employee" and ignores any role field
+    // in the request body, so there's nothing to gain by adding one back.
+    const res = await authApi("/auth/register", { method: "POST", body: JSON.stringify({ name, email, password }) });
+    saveSession(res.token, res.user);
+    window.location.href = "index.html";
+  }));
+</script>
+</body>
+</html>
