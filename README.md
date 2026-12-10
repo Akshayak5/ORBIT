@@ -268,13 +268,6 @@ The Flask backend exposes REST endpoints under `/api`.
 | `/api/expression/evaluate` | Evaluate a postfix arithmetic expression |
 | `/api/optimize/training-budget` | Calculate a training selection within a budget |
 
-Protected requests must include the bearer token returned by the login endpoint:
-
-```http
-Authorization: Bearer YOUR_TOKEN
-```
-
-For exact request fields and response formats, see `backend/api.py` and the calls in `frontend/app.js`.
 
 ## Security
 
