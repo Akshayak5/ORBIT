@@ -1,6 +1,6 @@
 <div align="center">
 
-#  ORBIT
+# ◈ ORBIT
 
 ### Employee Management System
 
@@ -46,8 +46,7 @@ Employee records are persisted in **MySQL** and loaded into these in-memory stru
 - [API Overview](#api-overview)
 - [Security](#security)
 - [Limitations and Roadmap](#limitations-and-roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+- [Author](#author)
 
 ---
 
@@ -106,7 +105,7 @@ Employee records are persisted in **MySQL** and loaded into these in-memory stru
 ## Project Structure
 
 ```text
-orbit/
+ORBIT/
 ├── frontend/
 │   ├── index.html          # Main application interface
 │   ├── login.html          # Login page
@@ -165,7 +164,7 @@ orbit/
 
 ```bash
 git clone https://github.com/Akshayak5/ORBIT.git
-cd orbit
+cd ORBIT
 ```
 
 ### 2. Create the MySQL database
@@ -195,9 +194,11 @@ The configured MySQL user needs permission to create and use the database and ta
 ```bash
 cd backend
 python3 -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+On Windows, activate the environment with `.venv\Scripts\activate`.
 
 ### 5. Start the backend
 
@@ -287,22 +288,16 @@ For exact request fields and response formats, see `backend/api.py` and the call
 
 Orbit is a working single-team application. Before production use, the following should be addressed:
 
-- **Verified password reset** — forgot-password resets using an email address alone. It should require an emailed link or one-time code.
+- **Verified password reset** — forgot-password resets using an email address alone. It should send a secure link or one-time code instead.
 - **Token lifecycle** — sessions have no expiry or refresh, and login attempts are not rate limited.
 - **Deployment configuration** — the API URL, ports, and CORS settings are set for local development.
 - **Multi-tenancy** — one company per deployment.
 - **Admin management** — an in-app flow for inviting and promoting admins.
-- **Testing and operations** — automated tests, CI, and production deployment hardening.
-
-## Future Enhancements
-
-- **Email-verified password reset** — send a secure reset link or one-time code.
-- **Token expiry and refresh** — time-limited sessions with login rate limiting.
-- **Admin invitations** — invite and promote admins from within the app.
 - **Reporting and exports** — download employee, payroll, and audit data as CSV or PDF.
-- **Automated testing and CI** — unit tests for the data structures and API tests in a CI pipeline.
-- **Containerized deployment** — Docker Compose setup for the backend, frontend, and database.
+- **Testing and CI** — unit tests for the data structures, API tests, and a CI pipeline.
+- **Containerized deployment** — a Docker Compose setup for the backend, frontend, and database.
 
 ## Author
 
 **Akshaya K**
+GitHub: [@Akshayak5](https://github.com/Akshayak5)
