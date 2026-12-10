@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Orbit – Employee Management System
 
 Orbit is a web-based Employee Management System developed as a Data Structures and Algorithms (DSA) practical project. It provides an HR-style platform for managing employee records, viewing organizational relationships, handling onboarding, and exploring payroll and training operations.
@@ -257,3 +258,6 @@ Future Enhancements
 * Cloud deployment and database hosting.
 
 ⸻
+=======
+# ORBIT-Employee-Management-System-
+>>>>>>> 43c59bc6dda219f7a1d21c23391875b9c7123cbc
