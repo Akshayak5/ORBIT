@@ -164,7 +164,7 @@ orbit/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Akshayak5/ORBIT-Employee-Management-System.git
+git clone https://github.com/Akshayak5/ORBIT.git
 cd orbit
 ```
 
